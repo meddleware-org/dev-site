@@ -62,8 +62,8 @@ Below 45em the sidebar becomes a drawer (the Popover API): give `AppSidebar` an 
 
 `AppToolShell` is the frame every standalone Meddleware tool app shares (access gate, Walrus Storage, Sealed Storage, Token Issuance, Treasury):
 the page shell (`UiAppShell`), a dark `AppHeader` with the company mark (`BrandMark`) and the tool's name, the actions the tool needs next to
-the colour-mode control, one visually hidden page heading, and the `AppFooter` with the documentation and developer links and the copyright
-line. The tool itself is the default slot.
+the colour-mode control, one visually hidden page heading, and the `AppFooter` with the documentation and developer links, the copyright
+line and the trading disclosure (`TradingDisclosure`). The tool itself is the default slot.
 
 ```vue
 <script setup lang="ts">
@@ -86,6 +86,7 @@ import { WalletModal } from '@meddleware/wallet-adapter'
 | `docsUrl`, `devUrl` | `string \| false` | from `slug` | Override either footer link; an app passes its `VITE_DOCS_URL` and `VITE_DEV_URL` build values. `false` leaves that link out (a page with no such documentation) |
 | `pageHeading` | `boolean` | `true` | Whether the shell adds the visually hidden `<h1>`; `false` when the page has its own visible `h1`, so there is only one |
 | `defaultMode` | `'light' \| 'dark' \| 'system'` | `'dark'` | The colour mode a first visit gets; a saved choice always wins |
+| `disclosure` | `string \| false` | Meddleware Ltd's, from `notice.json` | The trading-disclosure sentence in the footer; another operator passes its own, `false` leaves it out (a self-hosted app that names no operator) |
 
 Slots: the default slot (the tool), `actions` (rendered before the `ColorModeControl`) and `brand` (replaces the mark and the title text in the
 header). Because the default footer links follow the slug, a tool needs a page at `/sui/<slug>/` on this site unless it passes `devUrl` or
@@ -175,7 +176,8 @@ Supported kinds: `'account'`, `'object'`, `'txblock'` (SuiVision). Network defau
 | `UiStatusBar`, `UiStatusDot` | the console status bar (`network`, `healthy`, `epoch`, `lastRefresh`) and a health dot that is always paired with words |
 | `UiActivityFeed`, `UiActivityItem` | a vertical event list; an item takes `type`, `time` and `datetime` (rendered as `<time>` when given) |
 | `StatusWidget` | a compact link showing the platform's overall status, polled from `apiUrl`, claiming nothing until the first answer |
-| `CopyrightLine`, `SidebarGroup` | the footer copyright and legal links (`organisationName`, `year`, `rightsStatement`, `symbolVariant`, `legalBase`); a labelled group of sidebar items (`level` 1 or 2) |
+| `CopyrightLine`, `SidebarGroup` | the footer copyright and legal links (`organisationName`, default the trading name; `year`, `rightsStatement`, `symbolVariant`, `legalBase`; marks and wordings from `@meddleware/design-tokens` `notice.json`); a labelled group of sidebar items (`level` 1 or 2) |
+| `TradingDisclosure` | the trading disclosure a company's website must show, as an `<address>` of fine print: the registered name beside the trading name, where registered, the number, the registered office and a contact address, from `notice.json` (`text`, `contact`: `''` for none) |
 
 ### Composables
 

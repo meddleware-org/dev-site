@@ -5,13 +5,14 @@ description: "The @meddleware/design-tokens entry points, the two-layer naming d
 
 # Design tokens
 
-`@meddleware/design-tokens` ships four entry points:
+`@meddleware/design-tokens` ships five entry points:
 
 | Import | Use |
 | --- | --- |
 | `@meddleware/design-tokens/tokens.css` | CSS custom properties — **always required** |
 | `@meddleware/design-tokens/seasons.css` | Optional seasonal accent overrides |
 | `@meddleware/design-tokens/tokens.json` | Raw JSON token tree for tooling |
+| `@meddleware/design-tokens/notice.json` | The footer notice: the rights marks, the statements, the operating company's particulars with its trading-disclosure sentence, and the contact addresses (also the `notice` export) |
 | `@meddleware/design-tokens` (JS) | TypeScript re-export of the token tree |
 
 ## Two-layer naming discipline
@@ -163,4 +164,14 @@ console.log(primary.red[500])    // "#d92d20"
 console.log(ratio.phi)           // 1.618
 console.log(space.md)            // "2rem"
 console.log(semantic.dark.accent) // "#e79475"
+```
+
+`notice` (or `notice.json`) is the one source for the footer every Meddleware site shows. `@meddleware/ui` `CopyrightLine` and
+`TradingDisclosure` render it, and the Link in Bio renderer vendors the file with a drift check:
+
+```ts
+import { notice } from '@meddleware/design-tokens'
+
+notice.entity.disclosure // "Meddleware is a trading name of Meddleware Ltd, registered in England and Wales, company no. 17599393. …"
+notice.contacts.abuse    // "abuse@meddleware.co.uk"
 ```

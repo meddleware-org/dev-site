@@ -1,6 +1,6 @@
 {
   "name": "@meddleware/dev-site",
-  "version": "0.0.44",
+  "version": "0.0.45",
   "description": "Meddleware developer documentation site (meddleware.dev) — VitePress. Integration guides, design system usage, and Sui development patterns.",
   "homepage": "https://meddleware.dev/",
   "author": "Meddleware <dev@meddleware.co.uk>",
@@ -48,9 +48,9 @@
     "access": "public"
   },
   "dependencies": {
-    "@meddleware/design-tokens": "^0.1.14",
-    "@meddleware/ui": "^0.1.47",
-    "@meddleware/vitepress-theme": "^0.0.9"
+    "@meddleware/design-tokens": "^0.1.16",
+    "@meddleware/ui": "^0.1.49",
+    "@meddleware/vitepress-theme": "^0.0.10"
   },
   "devDependencies": {
     "@lhci/cli": "^0.16.1",
