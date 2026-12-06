@@ -1,6 +1,6 @@
 {
   "name": "@meddleware/dev-site",
-  "version": "0.0.45",
+  "version": "0.0.46",
   "description": "Meddleware developer documentation site (meddleware.dev) — VitePress. Integration guides, design system usage, and Sui development patterns.",
   "homepage": "https://meddleware.dev/",
   "author": "Meddleware <dev@meddleware.co.uk>",
@@ -60,7 +60,7 @@
     "@meddleware/frontend-config": "^0.0.19",
     "@meddleware/sealed-storage-client": "^0.0.28",
     "@meddleware/sealed-storage-sui": "^0.0.13",
-    "@meddleware/token-issuance-client": "^0.0.17",
+    "@meddleware/token-issuance-client": "^0.0.18",
     "@meddleware/token-issuance-template-sui": "^1.0.15",
     "@meddleware/wallet-adapter": "^0.0.26",
     "@meddleware/walrus-storage-client": "^0.0.36",

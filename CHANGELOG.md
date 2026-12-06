@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.0.46] - 2026-12-06
+
+### Changed
+- `@meddleware/token-issuance-client` ^0.0.18 (the template that the token issuance pages document is 1.0.15). `minimatch` 11.0.10 in
+  the lock file (advisory; development tools only).
+
 ## [0.0.45] - 2026-12-05
 
 ### Added
