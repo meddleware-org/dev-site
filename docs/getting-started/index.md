@@ -16,8 +16,8 @@ indexer, or contribute to a repository.
 | --- | --- | --- |
 | Node.js | `^22.18.0 \|\| >=24.12.0` (apps and sites); `>=24` where a package says so | The apps and both documentation sites declare `^22.18.0 \|\| >=24.12.0`. The Walrus, Sealed Storage, Token Issuance and gateway clients, `walrus-storage-kit` and `vitepress-theme` declare `engines.node >=24`. CI runs Node 26 |
 | npm | ships with Node | Each repository has its own `package-lock.json`; use `npm ci` |
-| Sui CLI | testnet `v1.81.0` | Managed with [suiup](./toolchain); the Move packages' CI installs `sui@testnet-v1.81.0` |
-| Walrus CLI | testnet `v1.57.0` | Optional for the SDKs; needed to run a relay or inspect blobs |
+| Sui CLI | testnet `v1.85.2` | Managed with [suiup](./toolchain); the Move packages' CI installs `sui@testnet-v1.85.2` |
+| Walrus CLI | mainnet `v1.60.2`, testnet `v1.61.0` | Optional for the SDKs; needed to run a relay or inspect blobs |
 | Docker or Podman | any recent | To build app images and run the Rust gateway or the indexer |
 | Rust (stable) | stable toolchain | Only for the gateway, the Rust Worker and the indexer |
 

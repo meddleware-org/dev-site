@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.0.48] - 2026-12-06
+
+### Changed
+- The toolchain pages name Sui 1.85.2 (testnet and mainnet channel) and Walrus 1.60.2 mainnet / 1.61.0 testnet, and suiup 0.1.1.
+- The Token Issuance deploy examples use `gasBudget: 1_500_000_000n`: a package publish costs about 1.05 SUI of gas on current networks (0.5 SUI fails with `InsufficientGas`).
+- The indexer's OpenAPI description is for indexer 0.0.24.
+
 ## [0.0.47] - 2026-12-06
 
 ### Added

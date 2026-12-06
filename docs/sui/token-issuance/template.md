@@ -61,7 +61,7 @@ const publish = buildPublishTransaction({
   sender: address,
   feeMist: 0n,
   feeRecipient: address,
-  gasBudget: 500_000_000n,
+  gasBudget: 1_500_000_000n,
   packagePolicy: config.packagePolicy,
   recipient: config.recipient || address,
 })

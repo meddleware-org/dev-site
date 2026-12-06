@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Meddleware read indexer",
-    "version": "0.0.23",
+    "version": "0.0.24",
     "summary": "Read-only, cacheable history of the access_gate and sealed_content events.",
     "description": "Display only: nothing may use it to authorise anything. Every event carries `transactionDigest` and `checkpoint`, so it can be checked against a Sui full node. The same facts are in prose at https://meddleware.dev/sui/indexer.",
     "license": {

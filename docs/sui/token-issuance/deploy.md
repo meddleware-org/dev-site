@@ -54,7 +54,7 @@ const result = await deployToken({
   sender: address,
   feeMist: 0n,                     // the platform fee, MIST, split from the gas coin
   feeTreasury: address,            // its recipient (a full non-zero address when feeMist > 0)
-  gasBudget: 500_000_000n,
+  gasBudget: 1_500_000_000n,
   executor,
   onStep: (step) => console.log(step),
 })
@@ -125,7 +125,7 @@ a fresh deploy:** it would publish a second coin and charge the fee again.
 import { deployToken, DeployIncompleteError, finalizeToken } from '@meddleware/token-issuance-client/deploy'
 
 try {
-  await deployToken({ config, network: 'testnet', sender: address, feeMist: 0n, feeTreasury: address, gasBudget: 500_000_000n, executor })
+  await deployToken({ config, network: 'testnet', sender: address, feeMist: 0n, feeTreasury: address, gasBudget: 1_500_000_000n, executor })
 } catch (e) {
   // Safe to repeat even if the first attempt landed: the repeat is rejected without effect (nothing is minted here).
   if (e instanceof DeployIncompleteError) await finalizeToken({ pending: e.pending, executor })
