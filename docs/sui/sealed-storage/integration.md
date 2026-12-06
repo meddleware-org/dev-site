@@ -140,10 +140,12 @@ current one:
 
 ```ts
 import { describeCiphertext, sealedUnderServers, SealController } from '@meddleware/sealed-storage-client/controller'
+import { sealCommittee } from '@meddleware/sealed-storage-client'
 
 const info = describeCiphertext(bytes) // { id, packageId, threshold, servers }
-const currentServers = [{ objectId: '0xb012378c9f3799fb5b1a7083da74a4069e3c3f1c93de0b27212a5799ce1e1e98', weight: 1 }]
-if (!sealedUnderServers(info, currentServers, 2)) {
+// The committee this deployment seals to now: the one published list of key servers, so the sample never carries an id of its own.
+const current = sealCommittee('testnet')
+if (!sealedUnderServers(info, current.servers, current.threshold)) {
   const old = new SealController(
     { suiClient, originalId, publishedAt, policyConfigId, threshold: info.threshold, serverConfigs: info.servers },
     registry,

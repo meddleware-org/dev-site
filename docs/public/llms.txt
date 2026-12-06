@@ -4,6 +4,8 @@
 
 The full text of this site in one file: [llms-full.txt](https://meddleware.dev/llms-full.txt). User documentation: [docs.meddleware.co.uk/llms.txt](https://docs.meddleware.co.uk/llms.txt).
 
+Which Sui network a tool runs on is stated at the top of the overview page and in the dashboard's network selector: read it there rather than assuming. A tool is on mainnet only when that notice says so.
+
 ## Getting started
 
 - [Overview](https://meddleware.dev/)
@@ -18,6 +20,12 @@ The full text of this site in one file: [llms-full.txt](https://meddleware.dev/l
 - [Token Issuance](https://meddleware.dev/sui/token-issuance/): [template and patcher](https://meddleware.dev/sui/token-issuance/template), [deploy flow](https://meddleware.dev/sui/token-issuance/deploy); SDK `@meddleware/token-issuance-client`
 - [Treasury for developers](https://meddleware.dev/sui/treasury/): [on-chain data](https://meddleware.dev/sui/treasury/data)
 - [Read indexer](https://meddleware.dev/sui/indexer): the read-only event-history API
+
+## Machine-readable descriptions
+
+- [Read indexer OpenAPI 3.1](https://meddleware.dev/openapi/sui-indexer.json): routes, parameters and response shapes of `https://sui-indexer.meddleware.dev`
+- [Content hub public API OpenAPI 3.1](https://feeds.meddleware.dev/public/v1/openapi.json): the signed roadmap snapshot, the roadmap and the owned feeds
+- [Owned feeds](https://feeds.meddleware.dev/public/v1/feed.xml) (RSS 2.0) and [JSON Feed](https://feeds.meddleware.dev/public/v1/feed.json)
 
 ## Libraries
 

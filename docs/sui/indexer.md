@@ -61,6 +61,10 @@ the apps decode `bcs` with `@meddleware/access-gate-client` and `@meddleware/sea
 - **Errors** are `{ "error": "…" }`: `503` with `no-store` while the schema does not exist yet (`index not created yet`) or the database
   is down (`database unavailable`); `429` with `Retry-After` when rate limited.
 
+## Machine-readable description
+
+An OpenAPI 3.1 description of these routes is published at [`/openapi/sui-indexer.json`](/openapi/sui-indexer.json); `tests/openapi.test.mjs` keeps it in step with the table above.
+
 ## Caching
 
 | Response | `Cache-Control` | Notes |

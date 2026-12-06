@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [0.0.47] - 2026-12-06
+
+### Added
+- A sitemap (`/sitemap.xml`, written by VitePress at build time) and a `Sitemap:` line in `robots.txt`; site-level Open Graph tags.
+- An OpenAPI 3.1 description of the read indexer at `/openapi/sui-indexer.json` (tested against the routes table of `sui/indexer`), listed with the content hub's API and the owned feeds in `llms.txt`.
+- `llms.txt` tells an agent to read which network a tool runs on from the overview notice or the dashboard, not to assume it.
+
+### Changed
+- The re-seal sample reads the key servers from `sealCommittee('testnet')` instead of typing an id (FU-0062).
+
 ## [0.0.46] - 2026-12-06
 
 ### Changed

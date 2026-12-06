@@ -186,6 +186,14 @@ export default baseConfig({
   description: "Build with Meddleware's open tools, plug into the standards they speak, and run your own copy.",
     // Meddleware's own funds, in public.
   footerLinks: [{ text: 'Treasury', link: 'https://treasury.meddleware.co.uk' }],
+  // What a link preview and a crawler read before the page: the site, its kind and its language (each page's own title and description come from its front matter).
+  head: [
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:site_name', content: 'Meddleware for developers' }],
+    ['meta', { property: 'og:locale', content: 'en_GB' }],
+  ],
   nav,
   sidebar,
+  // The sitemap (sitemaps.org protocol) is written at build time, and robots.txt names it.
+  extra: { sitemap: { hostname: 'https://meddleware.dev' } },
 })

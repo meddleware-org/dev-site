@@ -1,0 +1,572 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Meddleware read indexer",
+    "version": "0.0.23",
+    "summary": "Read-only, cacheable history of the access_gate and sealed_content events.",
+    "description": "Display only: nothing may use it to authorise anything. Every event carries `transactionDigest` and `checkpoint`, so it can be checked against a Sui full node. The same facts are in prose at https://meddleware.dev/sui/indexer.",
+    "license": {
+      "name": "0BSD",
+      "url": "https://opensource.org/license/0bsd"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://sui-indexer.meddleware.dev"
+    }
+  ],
+  "paths": {
+    "/v1/{network}/access-gate/events": {
+      "get": {
+        "summary": "Access Gate events, newest first",
+        "operationId": "listAccessGateEvents",
+        "parameters": [
+          {
+            "name": "network",
+            "in": "path",
+            "required": true,
+            "description": "The instance's network (`testnet` today); any other value is 404.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "testnet",
+                "mainnet"
+              ]
+            }
+          },
+          {
+            "name": "kinds",
+            "in": "query",
+            "description": "A comma list of event kinds (for example `AccessMinted,AccessConsumed`); canonical order, no repeats.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "gate",
+            "in": "query",
+            "description": "A gate id (`0x` and 64 hex digits).",
+            "schema": {
+              "type": "string",
+              "pattern": "^0x[0-9a-f]{64}$"
+            }
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "description": "The `cursor` of the previous page (`<generation>.<row id>`); an older generation returns 410.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]+\\.[0-9]+$"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Page size, 1 to 200 (default 50).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of events",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventPage"
+                }
+              }
+            }
+          },
+          "301": {
+            "description": "Another spelling of the same query: redirects to the canonical one"
+          },
+          "400": {
+            "description": "An error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "An error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "An error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "An error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "An error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/{network}/sealed-content": {
+      "get": {
+        "summary": "SealedContentPublished events of one gate",
+        "operationId": "listSealedContent",
+        "parameters": [
+          {
+            "name": "network",
+            "in": "path",
+            "required": true,
+            "description": "The instance's network (`testnet` today); any other value is 404.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "testnet",
+                "mainnet"
+              ]
+            }
+          },
+          {
+            "name": "gate",
+            "in": "query",
+            "description": "A gate id (`0x` and 64 hex digits).",
+            "schema": {
+              "type": "string",
+              "pattern": "^0x[0-9a-f]{64}$"
+            },
+            "required": true
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "description": "The `cursor` of the previous page (`<generation>.<row id>`); an older generation returns 410.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]+\\.[0-9]+$"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Page size, 1 to 200 (default 50).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of events",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "An error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "An error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "An error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "An error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "An error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/{network}/gates/{id}/stats": {
+      "get": {
+        "summary": "Counts for one gate",
+        "operationId": "getGateStats",
+        "parameters": [
+          {
+            "name": "network",
+            "in": "path",
+            "required": true,
+            "description": "The instance's network (`testnet` today); any other value is 404.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "testnet",
+                "mainnet"
+              ]
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^0x[0-9a-f]{64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The gate's counters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GateStats"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "An error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "An error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "An error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "An error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/{network}/coverage": {
+      "get": {
+        "summary": "What the index covers",
+        "operationId": "getCoverage",
+        "parameters": [
+          {
+            "name": "network",
+            "in": "path",
+            "required": true,
+            "description": "The instance's network (`testnet` today); any other value is 404.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "testnet",
+                "mainnet"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Coverage per stream",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Coverage"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "An error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "An error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/healthz": {
+      "get": {
+        "summary": "Liveness for monitoring",
+        "operationId": "getHealth",
+        "responses": {
+          "200": {
+            "description": "Every stream polled recently"
+          },
+          "503": {
+            "description": "A stream is stale"
+          }
+        }
+      }
+    },
+    "/readyz": {
+      "get": {
+        "summary": "Readiness",
+        "operationId": "getReady",
+        "responses": {
+          "200": {
+            "description": "The schema is current and the database answers"
+          },
+          "503": {
+            "description": "Not ready"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "Event": {
+        "type": "object",
+        "required": [
+          "eventType",
+          "sender",
+          "bcs",
+          "checkpoint",
+          "transactionDigest",
+          "eventIndex"
+        ],
+        "properties": {
+          "eventType": {
+            "type": "string",
+            "description": "`0x<original id>::access_gate::AccessMintedEvent` and so on."
+          },
+          "sender": {
+            "type": "string"
+          },
+          "bcs": {
+            "type": "string",
+            "contentEncoding": "base64",
+            "description": "The event's BCS bytes, verbatim; decode them with the client packages."
+          },
+          "checkpoint": {
+            "type": "string",
+            "description": "A decimal string."
+          },
+          "transactionDigest": {
+            "type": "string"
+          },
+          "eventIndex": {
+            "type": "integer"
+          }
+        }
+      },
+      "EventPage": {
+        "type": "object",
+        "required": [
+          "events",
+          "cursor",
+          "indexedFromCheckpoint"
+        ],
+        "properties": {
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            }
+          },
+          "cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Pass back as `before` for the next page; null on the last."
+          },
+          "indexedFromCheckpoint": {
+            "type": "string"
+          },
+          "latestCheckpoint": {
+            "type": "string",
+            "description": "Head pages only."
+          },
+          "polledAt": {
+            "type": "integer",
+            "description": "Head pages only: epoch milliseconds of the last successful poll. Treat a value older than 60 seconds as stale."
+          }
+        }
+      },
+      "GateStats": {
+        "type": "object",
+        "required": [
+          "gateId",
+          "minted",
+          "consumed",
+          "burned",
+          "commissionMist",
+          "indexedFromCheckpoint"
+        ],
+        "properties": {
+          "gateId": {
+            "type": "string"
+          },
+          "minted": {
+            "type": "integer"
+          },
+          "consumed": {
+            "type": "integer"
+          },
+          "burned": {
+            "type": "integer"
+          },
+          "commissionMist": {
+            "type": "string",
+            "description": "A decimal string."
+          },
+          "indexedFromCheckpoint": {
+            "type": "string"
+          }
+        }
+      },
+      "Coverage": {
+        "type": "object",
+        "properties": {
+          "network": {
+            "type": "string"
+          },
+          "generation": {
+            "type": "integer"
+          },
+          "accessGate": {
+            "$ref": "#/components/schemas/StreamCoverage"
+          },
+          "sealedContent": {
+            "$ref": "#/components/schemas/StreamCoverage"
+          }
+        }
+      },
+      "StreamCoverage": {
+        "type": "object",
+        "properties": {
+          "fromCheckpoint": {
+            "type": "string"
+          },
+          "latestCheckpoint": {
+            "type": "string"
+          },
+          "events": {
+            "type": "integer"
+          },
+          "undecodable": {
+            "type": "integer"
+          },
+          "gaps": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}
