@@ -63,7 +63,7 @@ the apps decode `bcs` with `@meddleware/access-gate-client` and `@meddleware/sea
 
 ## Machine-readable description
 
-An OpenAPI 3.1 description of these routes is published at [`/openapi/sui-indexer.json`](/openapi/sui-indexer.json); `tests/openapi.test.mjs` keeps it in step with the table above.
+An OpenAPI 3.1 description of these routes is published at [`https://meddleware.dev/openapi/sui-indexer.json`](https://meddleware.dev/openapi/sui-indexer.json); `tests/openapi.test.mjs` keeps it in step with the table above.
 
 ## Caching
 
