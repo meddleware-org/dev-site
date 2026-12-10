@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+## [0.0.49] - 2026-12-10
+
+### Added
+
+- The platform section has a lean self-hosting guide (`docs/platform/self-hosting.md`): what you would run, in what order, what each part needs, and where each part's own instructions are (FU-0170).
+- The standards page lists Atom 1.0 as built and switched off (it ships with the next content hub release).
+- The standards page lists the identity standards in use: OpenID Connect, PKCE, RFC 9207, RFC 9068, `private_key_jwt`, DPoP, Back-Channel Logout, AuthZEN, Problem Details and the wallet sign-in message; its `security.txt` row now says every public host, not only Link in Bio (FU-0189).
+
+### Fixed
+
+- Spelling (D117, FU-0064): The access-gate on-chain page says `Meddleware` (it said `MeddleWare`).
+
 ## [0.0.48] - 2026-12-06
 
 ### Changed

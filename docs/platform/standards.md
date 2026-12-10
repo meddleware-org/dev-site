@@ -30,7 +30,7 @@ obsoleted.
 | Standard | What we use it for | Where | Status |
 | --- | --- | --- | --- |
 | [Robots Exclusion Protocol](https://www.rfc-editor.org/rfc/rfc9309) (RFC 9309) | each host's `robots.txt`, per its audience | every public host | in use |
-| [security.txt](https://www.rfc-editor.org/rfc/rfc9116) (RFC 9116) | how to report a security problem | Link in Bio | in use |
+| [security.txt](https://www.rfc-editor.org/rfc/rfc9116) (RFC 9116) | how to report a security problem | every public host (one answer from the ingress) | in use |
 | [WebFinger](https://www.rfc-editor.org/rfc/rfc7033) (RFC 7033) | finding a person's profile from their address | Link in Bio | in use |
 | [schema.org](https://schema.org/) in [JSON-LD](https://www.w3.org/TR/json-ld11/) | machine-readable descriptions of pages and profiles | Link in Bio, the content hub, `static-server` | in use |
 | [llms.txt](https://llmstxt.org/) (a community convention, not a formal standard) | a plain summary of each site for AI assistants | the docs, developer, landing and dashboard sites, the content hub | in use |
@@ -51,6 +51,7 @@ obsoleted.
 | --- | --- | --- | --- |
 | [JSON Feed 1.1](https://www.jsonfeed.org/version/1.1/) | our own feed, readable by any feed reader | the content hub | in use |
 | [RSS 2.0](https://www.rssboard.org/rss-specification) | the same feed for readers, bots and automation that read RSS | the content hub | in use |
+| [Atom 1.0](https://www.rfc-editor.org/rfc/rfc4287) (RFC 4287) | the same feed for readers that prefer Atom | the content hub | built, switched off (ships with the next hub release) |
 
 ## Sign-in, access and signatures
 
@@ -58,6 +59,16 @@ obsoleted.
 | --- | --- | --- | --- |
 | [Web Authentication](https://www.w3.org/TR/webauthn-3/) (W3C, passkeys) | signing in without a password | Link in Bio | in use |
 | [OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) (RFC 6749) | machine sign-in (client credentials) for the container registry | the registry's token service | in use |
+| [OpenID Connect](https://openid.net/specs/openid-connect-core-1_0.html) (Core and Discovery) | one sign-in service for the operator consoles, Grafana and the registry's machine identities; a wallet sign-in service is brokered into it | the sign-in service (Keycloak), the wallet provider (`wallet-oidc`), the consoles | in use |
+| [PKCE](https://www.rfc-editor.org/rfc/rfc7636) (RFC 7636), S256 only | a stolen sign-in code is useless without the secret the browser kept | the consoles, the wallet provider | in use |
+| [OAuth 2.0 Authorization Server Issuer Identification](https://www.rfc-editor.org/rfc/rfc9207) (RFC 9207) | a client checks which server answered, so a rogue server cannot be mixed up with the real one | the consoles and the wallet provider | in use |
+| [JWT Profile for OAuth 2.0 Access Tokens](https://www.rfc-editor.org/rfc/rfc9068) (RFC 9068) | service tokens a service can verify offline, with the audience and scope in them | the registry's token flow, the relay origin | in use |
+| [JWT client authentication](https://www.rfc-editor.org/rfc/rfc7523) (RFC 7523, `private_key_jwt`) | a machine proves who it is with a key, not a shared secret | the access-gate Worker (to the relay origin), the wallet provider's clients | in use |
+| [DPoP](https://www.rfc-editor.org/rfc/rfc9449) (RFC 9449) | a stolen machine token cannot be replayed by someone without the key | the access-gate Worker and the relay origin's verifier | in use |
+| [OpenID Connect Back-Channel Logout](https://openid.net/specs/openid-connect-backchannel-1_0.html) | signing out in one place ends the console sessions too | the content hub and Link in Bio consoles | in use |
+| [AuthZEN](https://openid.net/specs/authorization-api-1_0.html) (OpenID Authorization API 1.0) | one question asked the same way, "may this person do this?", of whatever decides | the registry's token service and the consoles, asking OpenFGA | in use |
+| [Problem Details](https://www.rfc-editor.org/rfc/rfc9457) (RFC 9457) | a refusal that a program can read, with one uniform answer | the identity verifier and the relay origin's verifier | in use |
+| [CAIP-122](https://chainagnostic.org/CAIPs/caip-122) style sign-in messages | a wallet signs a plain message bound to our domain, a nonce and an expiry, to prove the address is yours | the wallet provider (Sui first) | in use |
 | [JSON Web Token](https://www.rfc-editor.org/rfc/rfc7519) (RFC 7519) | signed access tokens between services | the registry, the content hub, Link in Bio | in use |
 | [EdDSA / Ed25519](https://www.rfc-editor.org/rfc/rfc8032) (RFC 8032) | signed payment quotes and webhooks, and the access-gate protocol | Chain Payments, the access gate | in use |
 | [Wallet Standard](https://github.com/wallet-standard/wallet-standard) | connecting any compatible wallet, not one vendor's | every tool that uses a wallet (`wallet-adapter`) | in use |

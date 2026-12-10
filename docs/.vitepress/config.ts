@@ -29,7 +29,7 @@ const nav: DefaultTheme.NavItem[] = [
   { text: 'Getting started', link: '/getting-started/' },
   // The platform as a whole, whatever tools it holds: the standards it speaks (kept true change by change).
     // How the platform fits together, and the standards it speaks.
-  { text: 'Platform', items: [{ text: 'How it fits together', link: '/platform/' }, { text: 'Standards we use', link: '/platform/standards' }] },
+  { text: 'Platform', items: [{ text: 'How it fits together', link: '/platform/' }, { text: 'Standards we use', link: '/platform/standards' }, { text: 'Self-hosting', link: '/platform/self-hosting' }] },
   {
     text: 'Sui',
     items: [
@@ -69,6 +69,7 @@ const sidebar: DefaultTheme.Sidebar = {
       items: [
         { text: 'How it fits together', link: '/platform/' },
         { text: 'Standards we use', link: '/platform/standards' },
+        { text: 'Self-hosting', link: '/platform/self-hosting' },
       ],
     },
   ],
