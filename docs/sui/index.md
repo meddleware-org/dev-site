@@ -48,8 +48,8 @@ token_issuance_template ← not a shared deployment: each coin is its own packag
 
 | Package | Original id (types, events) | Published at (call target) | Shared object |
 | --- | --- | --- | --- |
-| `access_gate` | `0xd7ddaa94b74330979b2b618fc81206d160a264f1c9ca148a77fa2144301388c9` | `0x0849ea3c78fa3870a023a97a4c9034b5486f26ac3b2a2d069fead5c49ab6c3fe` (version 2) | `PlatformConfig` `0x3f81489df58233d96798f34ad44de325e1b4df7e4d615affe72ca181969ee7b5` |
-| `sealed_storage` | `0x0c8f73490b14836e6a7a724fb46b242cb061d04a5f193fd637159997f8a1773d` | same as the original id (version 1) | `PolicyConfig` `0xee0403ba15c250223527150d147f29bedfb1ec46bb2282c341be462ff0ad7d1a` |
+| `access_gate` | `0xde8318d68e0b61c07fc7f5313819243a4f6a1354f73448ab87247a34e91c2b93` | same as the original id (version 1) | `PlatformConfig` `0x8e4540ea9f5a4194d086eb3224755ba2b94de49d6399c41a5dee48c2e8e6d6dc` |
+| `sealed_storage` | `0x6fb041eda0ee9dab2bfa167c36c1b1a5917063648951db6ab6c82445b3054c67` | same as the original id (version 1) | `PolicyConfig` `0xf93e9b7e9e41fccec820678072d9585fe2b4c8ad21def468ea91f3f2983ef4ac` |
 
 Type strings, event filters and Seal identities use the original id; Move calls use the latest published-at. Every gated call also
 passes the package's shared version object (`PlatformConfig`, `PolicyConfig`): it names the only package version allowed to act, so
