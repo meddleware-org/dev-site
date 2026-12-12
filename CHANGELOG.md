@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.0.53] - 2026-12-12
+
+- The head advertises the platform's updates feed (RSS, JSON Feed and Atom) on every page (FU-0188).
+
 ## [0.0.52] - 2026-12-12
 
 - The APIs page says the access gate's errors can be had as RFC 9457 problem documents (`Accept: application/problem+json`, gateway 0.0.41), with the same `error` and `code` members (FU-0278).

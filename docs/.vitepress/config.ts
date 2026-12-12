@@ -193,6 +193,10 @@ export default baseConfig({
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'Meddleware for developers' }],
     ['meta', { property: 'og:locale', content: 'en_GB' }],
+    // The platform's updates feed, in the three forms the content hub serves (autodiscovery: a reader or a browser finds it from any page).
+    ['link', { rel: 'alternate', type: 'application/rss+xml', title: 'Meddleware updates (RSS)', href: 'https://feeds.meddleware.dev/public/v1/feed.xml' }],
+    ['link', { rel: 'alternate', type: 'application/feed+json', title: 'Meddleware updates (JSON Feed)', href: 'https://feeds.meddleware.dev/public/v1/feed.json' }],
+    ['link', { rel: 'alternate', type: 'application/atom+xml', title: 'Meddleware updates (Atom)', href: 'https://feeds.meddleware.dev/public/v1/feed.atom' }],
   ],
   nav,
   sidebar,
