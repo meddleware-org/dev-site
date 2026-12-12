@@ -63,7 +63,8 @@ describe.skipIf(!present && !required)('the built site (dist/)', () => {
       const html = readFileSync(page, 'utf8')
       const sources = [
         ...[...html.matchAll(/<(?:script|img|source|iframe)\b[^>]*\ssrc="([^"]*)"/g)].map((m) => m[1]),
-        ...[...html.matchAll(/<link\b[^>]*\shref="([^"]*)"/g)].map((m) => m[1]),
+        // A feed advertised with rel="alternate" is a link a reader follows, not something the page loads (feed autodiscovery, FU-0188).
+        ...[...html.matchAll(/<link\b(?![^>]*\brel="alternate")[^>]*\shref="([^"]*)"/g)].map((m) => m[1]),
       ]
       expect(sources.filter((s) => external.test(s)), page).toEqual([])
     }
