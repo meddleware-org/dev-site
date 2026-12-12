@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.0.52] - 2026-12-12
+
+- The APIs page says the access gate's errors can be had as RFC 9457 problem documents (`Accept: application/problem+json`, gateway 0.0.41), with the same `error` and `code` members (FU-0278).
+
 ## [0.0.51] - 2026-12-10
 
 - A page lists every public API with its base address, the document that describes it for a machine and the shape of its errors (`/platform/apis`, FU-0187): the status, content hub and Link in Bio descriptions, the registry and sign-in standards, and the APIs with none yet.
